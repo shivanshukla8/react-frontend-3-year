@@ -7,7 +7,8 @@ import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 
 // API Server Address
-const API = "http://localhost:5000/api/woods";
+const apiBase = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API = `${apiBase}/api/woods`;
 
 // Mock Fallback Data (if the Render backend is offline/cold-starting)
 const SEED = [
@@ -126,7 +127,7 @@ const CMS = () => {
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch("http://localhost:5000/api/users", { headers });
+      const response = await fetch(`${apiBase}/api/users`, { headers });
       if (response.status === 401 || response.status === 403) {
         console.warn("Unauthorized to view users.");
         return;
@@ -153,7 +154,7 @@ const CMS = () => {
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const response = await fetch(`http://localhost:5000/api/users/${userId}`, {
+      const response = await fetch(`${apiBase}/api/users/${userId}`, {
         method: "DELETE",
         headers
       });
